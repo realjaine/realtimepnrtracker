@@ -1,0 +1,36 @@
+name = "realtimepnrtracker"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Landing page (public/index.html) is served as static assets.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Runs every hour. Each user's own interval (1/2/3/6/12h) is applied inside the code.
+[triggers]
+crons = ["0 * * * *"]
+
+# After `npm run db:create`, paste the database_id it prints here.
+[[d1_databases]]
+binding = "DB"
+database_name = "realtimepnrtracker-db"
+database_id = "2ce7819a-bb1b-468c-bb4f-36abe85d6507"
+
+[vars]
+# RapidAPI (backup source). Host from the playground code snippet (x-rapidapi-host).
+RAPIDAPI_HOST = "irctc-indian-railway-pnr-status.p.rapidapi.com"
+BOT_USERNAME = "realtimepnrtracker_bot"
+# RapidAPI hard stop per calendar month. Free plan allows about 100, so stay a bit below.
+MONTHLY_API_LIMIT = "90"
+# irctc.dev (main source). Free credits are a one-time bonus of 10,000: stop a bit below that.
+# Raise IRCTCDEV_CREDITS_PER_CALL if the dashboard shows one PNR check costs more than 1 credit.
+IRCTCDEV_CREDIT_LIMIT = "9000"
+IRCTCDEV_CREDITS_PER_CALL = "1"
+MAX_PNRS_PER_CHAT = "3"
+
+# Secrets (never put these here). Set them with:
+#   npx wrangler secret put BOT_TOKEN
+#   npx wrangler secret put RAPIDAPI_KEY
+#   npx wrangler secret put IRCTCDEV_KEY
+#   npx wrangler secret put WEBHOOK_SECRET

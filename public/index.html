@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Realtime PNR Tracker — free PNR status alerts on Telegram</title>
+  <meta name="description" content="Free Indian Railways PNR status tracker. Send your PNR to a Telegram bot and get an alert when your waitlist, RAC or chart status changes. No signup, no app.">
+  <meta property="og:title" content="Realtime PNR Tracker — free PNR status alerts">
+  <meta property="og:description" content="Stop refreshing your PNR status. Get a Telegram alert the moment your waitlist moves or your ticket confirms.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%86%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f7faf9; --card: #ffffff; --text: #14201e; --muted: #5a6b67; --line: #dbe5e2;
+      --accent: #0f766e; --accent-ink: #ffffff; --soft: #e3f2ef; --bubble: #e9f6e4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1514; --card: #142120; --text: #e6efed; --muted: #92a6a1; --line: #243735;
+        --accent: #2dd4bf; --accent-ink: #062b27; --soft: #17302d; --bubble: #1b3a2c;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { font-weight: 700; letter-spacing: -0.01em; }
+    .brand span { color: var(--accent); }
+    header a.gh { color: var(--muted); text-decoration: none; font-size: 14px; }
+    header a.gh:hover { color: var(--text); }
+    .hero { display: grid; gap: 36px; padding: 28px 0 56px; align-items: center; }
+    @media (min-width: 780px) { .hero { grid-template-columns: 1.15fr 1fr; } }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 16px; }
+    .lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 26px; max-width: 34em; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--accent-ink);
+      padding: 14px 22px; border-radius: 12px; font-weight: 650; text-decoration: none; font-size: 1.02rem;
+    }
+    .btn:hover { filter: brightness(1.07); }
+    .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .sub { margin-top: 14px; color: var(--muted); font-size: 0.92rem; }
+    .chat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .chat small { display: block; color: var(--muted); margin-bottom: 10px; }
+    .bubble { background: var(--bubble); border-radius: 14px 14px 14px 4px; padding: 14px 16px; font-size: 0.95rem; line-height: 1.55; }
+    .bubble b { font-weight: 650; }
+    .bubble i { color: var(--muted); }
+    .bubble .row { margin-top: 2px; }
+    section { padding: 36px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin: 0 0 20px; }
+    .grid { display: grid; gap: 14px; }
+    @media (min-width: 700px) { .grid.three { grid-template-columns: repeat(3, 1fr); } .grid.two { grid-template-columns: repeat(2, 1fr); } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--soft); color: var(--accent); font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; }
+    code { background: var(--soft); padding: 2px 7px; border-radius: 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    dl { margin: 0; display: grid; gap: 10px; }
+    dt { font-weight: 650; }
+    dd { margin: 2px 0 0; color: var(--muted); }
+    footer { padding: 30px 0 44px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">🚆 Realtime <span>PNR</span> Tracker</div>
+      <a class="gh" href="https://github.com/realjaine/realtimepnrtracker">GitHub · open source</a>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Stop refreshing your PNR status.</h1>
+          <p class="lead">Send your PNR to a Telegram bot. Get an alert the moment your waitlist moves, your ticket confirms or the chart is prepared. Free, no signup, no app to install.</p>
+          <a class="btn" href="https://t.me/realtimepnrtracker_bot">Open the Telegram bot →</a>
+          <p class="sub">Then just send your 10-digit PNR. That's it.</p>
+        </div>
+        <div class="chat" aria-label="Example alert">
+          <small>Example alert (sample data)</small>
+          <div class="bubble">
+            🔔 <b>Status update</b><br>
+            🚆 <b>12707 SAMPARK KRANTI</b><br>
+            KRNT → GWL · 3A · 09 Dec 2026, 12:10<br>
+            PNR ••••••7890<br>
+            <div class="row">P1: WL/16 → <b>RAC/41</b></div>
+            <i>Checked 07 Dec 2026, 14:30 IST</i>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <h2>How it works</h2>
+        <div class="grid three">
+          <div class="card"><div class="num">1</div><h3>Open the bot</h3><p>Tap the button above and press Start in Telegram.</p></div>
+          <div class="card"><div class="num">2</div><h3>Send your PNR</h3><p>Send the 10 digits, or <code>/track 1234567890 6</code> to check every 6 hours.</p></div>
+          <div class="card"><div class="num">3</div><h3>Get alerts</h3><p>You're messaged only when something changes. No spam of identical updates.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>What you get</h2>
+        <div class="grid two">
+          <div class="card"><h3>Alerts only on change</h3><p>Waitlist movement, RAC to confirmed, seat or berth assigned, chart prepared.</p></div>
+          <div class="card"><h3>You choose how often</h3><p>Check every 1, 2, 3, 6 or 12 hours per PNR.</p></div>
+          <div class="card"><h3>Stops by itself</h3><p>Tracking ends when your seat is confirmed with the chart prepared, or after the journey date.</p></div>
+          <div class="card"><h3>Private by design</h3><p>No names stored, PNR masked in messages, everything deleted when you stop.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Commands</h2>
+        <dl>
+          <div><dt><code>/track 1234567890 [hours]</code></dt><dd>Start tracking. Hours can be 1, 2, 3, 6 or 12 (default 3).</dd></div>
+          <div><dt><code>/status 1234567890</code></dt><dd>Current status of a PNR you track.</dd></div>
+          <div><dt><code>/list</code> · <code>/interval</code> · <code>/stop</code></dt><dd>See, retime or remove tracked PNRs (up to 3 at once).</dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Good to know</h2>
+        <dl>
+          <div><dt>Is it official?</dt><dd>No. This is an independent open-source project, not affiliated with IRCTC or Indian Railways. Status comes from a third-party data source and can lag behind the official site, so always confirm on IRCTC or the official app before you travel.</dd></div>
+          <div><dt>Is it really free?</dt><dd>Yes. It runs on free tiers, so there is a shared daily capacity. If it is full, the bot says so and existing tracking keeps working.</dd></div>
+          <div><dt>What do you store?</dt><dd>Your Telegram chat ID, the PNR, your interval and the last status seen. Send <code>/privacy</code> to the bot for details, or read the <a href="https://github.com/realjaine/realtimepnrtracker">source code</a>.</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      Independent project, not affiliated with IRCTC or Indian Railways. Source on <a href="https://github.com/realjaine/realtimepnrtracker">GitHub</a>.
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars for local testing. .dev.vars is git-ignored. NEVER commit real keys.
+BOT_TOKEN=123456:replace-with-your-botfather-token
+RAPIDAPI_KEY=replace-with-your-rapidapi-key
+IRCTCDEV_KEY=replace-with-your-irctc-dev-key
+WEBHOOK_SECRET=any-long-random-string
